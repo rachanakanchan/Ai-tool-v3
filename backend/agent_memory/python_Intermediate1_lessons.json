@@ -1,0 +1,6 @@
+{
+  "lessons": [
+    "Always ensure function signatures exactly match test input format and include edge case tests (empty inputs, single elements, negatives). Avoid overused question patterns."
+  ],
+  "updated": "2025-12-21T22:19:01.964349"
+}

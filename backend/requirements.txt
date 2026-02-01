@@ -1,0 +1,31 @@
+# Ai-tool v2 Backend Requirements
+
+# Flask and extensions
+Flask==3.1.2
+Flask-SQLAlchemy==3.1.1
+Flask-Cors==6.0.2
+
+# Database
+SQLAlchemy==2.0.45
+
+# Authentication
+PyJWT==2.10.1
+Werkzeug==3.1.4
+
+# Environment
+python-dotenv==1.2.1
+
+# OpenAI for question generation
+openai==2.14.0
+
+# Validation
+pydantic==2.12.5
+
+# LangChain/LangGraph for agentic question generation (optional)
+langchain==0.3.25
+langchain-openai==0.3.19
+langgraph==0.3.33
+
+# HTTP client
+httpx==0.28.1
+

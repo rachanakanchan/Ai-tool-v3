@@ -1,0 +1,96 @@
+================================================================================
+                    SKILLFORGE ASSESSMENT PROGRESSION RULES
+================================================================================
+
+LEVELS (in order):
+  1. Beginner
+  2. Intermediate1
+  3. Intermediate2
+  4. Specialist1
+  5. Specialist2
+  → GRADUATED (completed all levels)
+
+================================================================================
+NORMAL PROGRESSION (Pass Flow):
+================================================================================
+
+  Beginner ──PASS──► Inter1 ──PASS──► Inter2 ──PASS──► Spec1 ──PASS──► Spec2 ──PASS──► GRADUATED
+
+================================================================================
+FAILURE RULES:
+================================================================================
+
+RULE 1: First-Time Beginner Gets 2 Attempts
+─────────────────────────────────────────────
+  • New user starts at Beginner with 2 attempts
+  • Fail Beginner (1st time) → Stay at Beginner, 1 attempt remaining
+  • Fail Beginner (2nd time) → NOT GRADUATED → Lock 7 days
+
+RULE 2: Higher Levels Get 1 Attempt Only
+─────────────────────────────────────────────
+  • Inter1, Inter2, Spec1, Spec2 → Only 1 attempt each
+  • Fail any of these → Demoted 1 level back
+
+RULE 3: After Demotion, Only 1 Attempt Per Level
+─────────────────────────────────────────────────────
+  • Once demoted, user has only 1 attempt at EACH level
+  • Fail at any level after demotion → NOT GRADUATED → Lock 7 days
+  • Must pass ALL levels again from demoted position to graduate
+
+================================================================================
+FAILURE SCENARIOS:
+================================================================================
+
+SCENARIO: Fail at Beginner (First-Time User)
+  Beginner (attempt 1) ──FAIL──► Beginner (attempt 2)
+  Beginner (attempt 2) ──FAIL──► LOCKED 7 DAYS → Restart from Beginner
+
+SCENARIO: Fail at Inter1
+  Inter1 ──FAIL──► Beginner (1 attempt only)
+  Beginner ──FAIL──► LOCKED 7 DAYS → Restart from Beginner
+  Beginner ──PASS──► Inter1 (1 attempt only) → continue...
+
+SCENARIO: Fail at Inter2
+  Inter2 ──FAIL──► Inter1 (1 attempt only)
+  Inter1 ──FAIL──► LOCKED 7 DAYS → Restart from Beginner
+  Inter1 ──PASS──► Inter2 (1 attempt only) → continue...
+
+SCENARIO: Fail at Spec1
+  Spec1 ──FAIL──► Inter2 (1 attempt only)
+  Inter2 ──FAIL──► LOCKED 7 DAYS → Restart from Beginner
+  Inter2 ──PASS──► Spec1 (1 attempt only) → continue...
+
+SCENARIO: Fail at Spec2
+  Spec2 ──FAIL──► Spec1 (1 attempt only)
+  Spec1 ──FAIL──► LOCKED 7 DAYS → Restart from Beginner
+  Spec1 ──PASS──► Spec2 (1 attempt only) → continue...
+
+================================================================================
+LOCK RULES:
+================================================================================
+
+  • Lock duration: 7 days
+  • After lock expires: User resets to Beginner with fresh start (2 attempts)
+  • Lock triggers when: User fails while already demoted/on-retry
+
+================================================================================
+STATE VARIABLES:
+================================================================================
+
+  current_level    : Which level the user is at
+  is_first_timer   : True if user has never been demoted (gets 2 Beginner attempts)
+  is_on_retry      : True if user has failed once (only 1 attempt remaining)
+  locked_until     : Timestamp when lock expires (null if not locked)
+  graduated        : True if user passed all 5 levels
+
+================================================================================
+UI DISPLAY:
+================================================================================
+
+  First-time Beginner, no fails:     "2/2 attempts remaining"
+  First-time Beginner, 1 fail:       "1/2 attempts remaining" (retry mode)
+  Demoted user at any level:         "1/1 attempt remaining" (no retry)
+  Locked:                            "Locked until {date}"
+  
+================================================================================
+

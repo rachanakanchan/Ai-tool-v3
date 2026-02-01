@@ -1,0 +1,13 @@
+{
+  "lessons": [
+    "Validation failed: 1 validation error for QuestionsPayload\nquestions.4.test_cases.3\n  Value error, Test case output can",
+    "Ensure all test case outputs are valid and correctly formatted.",
+    "Test case outputs must be unique and correctly formatted in JSON.",
+    "Check JSON formatting carefully to avoid extra data errors.",
+    "Ensure all test case outputs are valid and non-empty.",
+    "Agent failed: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by settin",
+    "Ensure all test cases are valid and correctly formatted to avoid syntax errors.",
+    "Check for unmatched parentheses and syntax errors in test inputs."
+  ],
+  "updated": "2025-12-21T19:33:48.035911"
+}
